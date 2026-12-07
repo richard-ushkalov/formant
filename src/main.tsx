@@ -5,6 +5,7 @@ import '@fontsource-variable/inter/opsz.css';
 import '@fontsource-variable/handjet/full.css';
 import './styles/tokens.css';
 import './styles/reset.css';
+import './styles/layout.css';
 
 import { App } from './App.tsx';
 

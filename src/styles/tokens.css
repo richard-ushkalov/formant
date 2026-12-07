@@ -29,4 +29,13 @@
   --handjet-grid: 1;
 
   --blur-edge: 48px;
+
+  --duration-drop: 300ms;
+  --ease-drop: ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-drop: 0ms;
+  }
 }
