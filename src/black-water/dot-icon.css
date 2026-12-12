@@ -1,11 +1,29 @@
 .dot-icon {
+  --led-step: 16ms;
+  --led-fade: 90ms;
+  --led-press: 140ms;
+
   width: calc(11em / 17);
   height: calc(11em / 17);
 
   fill: currentColor;
 
   opacity: 1;
-  transition: opacity 140ms linear;
+  transition: opacity var(--led-press) linear;
+}
+
+.dot-icon--morph .dot-icon__dot {
+  opacity: 1;
+
+  transition:
+    opacity var(--led-fade) linear
+    calc(var(--row) * var(--led-step));
+}
+
+@starting-style {
+  .dot-icon--morph .dot-icon__dot {
+    opacity: 0;
+  }
 }
 
 .icon-button:active .dot-icon {
@@ -14,7 +32,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dot-icon {
+  .dot-icon,
+  .dot-icon--morph .dot-icon__dot {
     transition: none;
   }
 }
