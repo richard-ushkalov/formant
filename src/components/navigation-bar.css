@@ -4,7 +4,9 @@
   --navigation-bar-fade-blur: 2px;
   --navigation-bar-pointer-height: 26px;
 
-  position: relative;
+  position: fixed;
+
+  z-index: 10;
 
   width: var(--navigation-bar-item-width);
   height: var(--size-control);
