@@ -1,0 +1,37 @@
+.icon-button {
+  width: var(--size-hit);
+  height: var(--size-hit);
+
+  display: inline-grid;
+  place-items: center;
+
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  font-variation-settings: 'ELSH' var(--handjet-shape), 'ELGR' var(--handjet-grid);
+  color: var(--color-inside-ink);
+  border-radius: 50%;
+
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.icon-button__drop {
+  width: var(--size-drop-small);
+  height: var(--size-drop-small);
+
+  grid-area: 1 / 1;
+
+  border-radius: 50%;
+  background-color: var(--color-ink);
+}
+
+.icon-button__icon {
+  width: var(--size-drop-small);
+  height: var(--size-drop-small);
+
+  overflow: hidden;
+
+  line-height: 1;
+
+  grid-area: 1 / 1;
+}
