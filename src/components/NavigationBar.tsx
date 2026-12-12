@@ -1,0 +1,33 @@
+import './navigation-bar.css';
+
+type Section = 'albums' | 'tracks' | 'artists' | 'playlists';
+
+const sections: Section[] = ['albums', 'tracks', 'artists', 'playlists'];
+
+type NavigationBarProps = {
+  section: Section;
+};
+
+export const NavigationBar = ({ section }: NavigationBarProps) => {
+  const index = sections.indexOf(section);
+
+  return (
+    <nav className='navigation-bar' aria-label='Sections'>
+      <span className='navigation-bar__pointer' aria-hidden='true'>•</span>
+      <ul
+        className='navigation-bar__list'
+        style={{
+          transform: `translateX(calc(50% - var(--navigation-bar-item-width) / 2 - ${index} * (var(--navigation-bar-item-width) + var(--space-gap))))`,
+        }}
+      >
+        {sections.map(item => (
+          <li
+            key={item}
+            className='navigation-bar__item'
+            aria-current={item === section ? 'page' : undefined}
+          >{item}</li>)
+        )}
+      </ul>
+    </nav>
+  );
+};

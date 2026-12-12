@@ -1,0 +1,13 @@
+.track-list {
+  width: min(100%, 420px);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: var(--space-gap);
+
+  padding: 50dvh 0;
+
+  overflow-anchor: none;
+}

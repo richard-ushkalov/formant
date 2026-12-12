@@ -1,0 +1,115 @@
+.navigation-bar {
+  --navigation-bar-item-width: 100px;
+  --navigation-bar-fade-gap: 32px;
+  --navigation-bar-fade-blur: 2px;
+  --navigation-bar-pointer-height: 26px;
+
+  position: fixed;
+
+  z-index: 10;
+
+  width: var(--navigation-bar-item-width);
+  height: var(--size-control);
+
+  overflow: hidden;
+  background-color: var(--color-ink);
+  border-radius: var(--radius-panel);
+
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  font-variation-settings: 'ELSH' var(--handjet-shape), 'ELGR' var(--handjet-grid);
+  color: var(--color-inside-ink);
+  text-transform: uppercase;
+
+  -webkit-user-select: none;
+  user-select: none;
+
+  transition:
+    width var(--duration-drop) var(--ease-drop),
+    height var(--duration-drop) var(--ease-drop);
+}
+
+.navigation-bar:hover,
+.navigation-bar:focus-within {
+  width: var(--width-column);
+  height: calc(var(--size-control) * 2);
+}
+
+.navigation-bar::before,
+.navigation-bar::after {
+  content: '';
+
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 1;
+
+  width: calc(50% - var(--navigation-bar-fade-gap) / 2);
+
+  -webkit-backdrop-filter: blur(var(--navigation-bar-fade-blur));
+  backdrop-filter: blur(var(--navigation-bar-fade-blur));
+
+  pointer-events: none;
+}
+
+.navigation-bar::before {
+  left: 0;
+
+  background: linear-gradient(to right, var(--color-ink) 0%, transparent 50%);
+  mask-image: linear-gradient(to right, black 50%, transparent 100%);
+}
+
+.navigation-bar::after {
+  right: 0;
+
+  background: linear-gradient(to left, var(--color-ink) 0%, transparent 50%);
+  mask-image: linear-gradient(to left, black 50%, transparent 100%);
+}
+
+.navigation-bar__pointer {
+  position: absolute;
+  left: 0;
+  right: 0;
+
+  font-weight: var(--wght-primary);
+  line-height: var(--navigation-bar-pointer-height);
+  text-align: center;
+
+  transform: translateY(-100%);
+  transition: transform var(--duration-drop) var(--ease-drop);
+}
+
+.navigation-bar:hover .navigation-bar__pointer,
+.navigation-bar:focus-within .navigation-bar__pointer {
+  transform: translateY(0);
+}
+
+.navigation-bar__list {
+  display: flex;
+  align-items: center;
+  gap: var(--space-gap);
+
+  width: 100%;
+  height: 100%;
+
+  list-style-type: none;
+
+  transition: transform var(--duration-drop) var(--ease-drop);
+}
+
+.navigation-bar__item {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 0 0 var(--navigation-bar-item-width);
+
+  height: 100%;
+
+  font-weight: var(--wght-secondary);
+
+  transition: font-weight var(--duration-drop) var(--ease-drop);
+}
+
+.navigation-bar__item[aria-current='page'] {
+  font-weight: var(--wght-primary);
+}

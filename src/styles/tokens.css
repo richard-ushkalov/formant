@@ -1,6 +1,7 @@
 :root {
   --size-control: 38px;
   --size-hit: 46px;
+  --size-drop-small: 30px;
   --space-gap: 8px;
   --space-inset: 4px;
   --space-panel: 32px;
@@ -29,4 +30,13 @@
   --handjet-grid: 1;
 
   --blur-edge: 48px;
+
+  --duration-drop: 300ms;
+  --ease-drop: ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-drop: 0ms;
+  }
 }
