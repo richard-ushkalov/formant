@@ -2,7 +2,7 @@ import './track-item.css';
 
 import type { Track } from '../types.ts';
 
-import { IconButton } from '../black-water/index.ts';
+import { DotIcon, IconButton, more } from '../black-water/index.ts';
 
 type TrackItemProps = {
   track: Track;
@@ -21,7 +21,7 @@ export const TrackItem = ({ track }: TrackItemProps) => {
           className='track-item__more'
           label={`More options for ${track.trackName}`}
         >
-          ...
+          <DotIcon rows={more} />
         </IconButton>
       </div>
     </li>
