@@ -1,5 +1,6 @@
-import { ProgressiveBlur } from '../black-water/index.ts';
 import './navigation-bar.css';
+
+import { Drop, ProgressiveBlur } from '../black-water/index.ts';
 
 type Section = 'albums' | 'tracks' | 'artists' | 'playlists';
 
@@ -14,6 +15,7 @@ export const NavigationBar = ({ section }: NavigationBarProps) => {
 
   return (
     <nav className='navigation-bar' aria-label='Sections'>
+      <Drop className='navigation-bar__drop' />
       <span className='navigation-bar__pointer' aria-hidden='true'>•</span>
       <ul
         className='navigation-bar__list'

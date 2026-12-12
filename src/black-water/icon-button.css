@@ -15,23 +15,16 @@
   user-select: none;
 }
 
-.icon-button__drop {
-  width: var(--size-drop-small);
-  height: var(--size-drop-small);
-
-  grid-area: 1 / 1;
-
-  border-radius: 50%;
-  background-color: var(--color-ink);
-}
-
+.icon-button__drop,
 .icon-button__icon {
   width: var(--size-drop-small);
   height: var(--size-drop-small);
 
+  grid-area: 1 / 1;
+}
+
+.icon-button__icon {
   overflow: hidden;
 
   line-height: 1;
-
-  grid-area: 1 / 1;
 }

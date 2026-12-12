@@ -11,7 +11,6 @@
   width: var(--navigation-bar-item-width);
   height: var(--size-control);
 
-  background-color: var(--color-ink);
   border-radius: var(--radius-panel);
 
   font-family: var(--font-display);
@@ -34,6 +33,11 @@
 .navigation-bar:focus-within {
   width: var(--width-column);
   height: calc(var(--size-control) * 2);
+}
+
+.navigation-bar__drop {
+  position: absolute;
+  inset: 0;
 }
 
 .navigation-bar__pointer {

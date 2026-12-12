@@ -2,6 +2,8 @@ import './icon-button.css';
 
 import type { ReactNode } from 'react';
 
+import { Drop } from './Drop.tsx';
+
 type IconButtonProps = {
   className?: string;
   label: string;
@@ -15,7 +17,7 @@ export const IconButton = ({ className, label, children }: IconButtonProps) => {
       type='button'
       aria-label={label}
     >
-      <span className='icon-button__drop' aria-hidden='true' />
+      <Drop className='icon-button__drop' />
       <span className='icon-button__icon' aria-hidden='true'>{children}</span>
     </button>
   );
