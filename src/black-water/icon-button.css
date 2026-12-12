@@ -24,7 +24,8 @@
 }
 
 .icon-button__icon {
-  overflow: hidden;
+  display: grid;
+  place-items: center;
 
-  line-height: 1;
+  overflow: hidden;
 }
