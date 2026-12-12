@@ -1,17 +1,16 @@
 .navigation-bar {
   --navigation-bar-item-width: 100px;
-  --navigation-bar-fade-gap: 32px;
-  --navigation-bar-fade-blur: 2px;
+  --navigation-bar-fade-gap: 24px;
   --navigation-bar-pointer-height: 26px;
 
-  position: fixed;
+  position: relative;
 
-  z-index: 10;
+  overflow: hidden;
+  clip-path: inset(0 round var(--radius-panel));
 
   width: var(--navigation-bar-item-width);
   height: var(--size-control);
 
-  overflow: hidden;
   background-color: var(--color-ink);
   border-radius: var(--radius-panel);
 
@@ -20,6 +19,8 @@
   font-variation-settings: 'ELSH' var(--handjet-shape), 'ELGR' var(--handjet-grid);
   color: var(--color-inside-ink);
   text-transform: uppercase;
+
+  pointer-events: auto;
 
   -webkit-user-select: none;
   user-select: none;
@@ -33,37 +34,6 @@
 .navigation-bar:focus-within {
   width: var(--width-column);
   height: calc(var(--size-control) * 2);
-}
-
-.navigation-bar::before,
-.navigation-bar::after {
-  content: '';
-
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  z-index: 1;
-
-  width: calc(50% - var(--navigation-bar-fade-gap) / 2);
-
-  -webkit-backdrop-filter: blur(var(--navigation-bar-fade-blur));
-  backdrop-filter: blur(var(--navigation-bar-fade-blur));
-
-  pointer-events: none;
-}
-
-.navigation-bar::before {
-  left: 0;
-
-  background: linear-gradient(to right, var(--color-ink) 0%, transparent 50%);
-  mask-image: linear-gradient(to right, black 50%, transparent 100%);
-}
-
-.navigation-bar::after {
-  right: 0;
-
-  background: linear-gradient(to left, var(--color-ink) 0%, transparent 50%);
-  mask-image: linear-gradient(to left, black 50%, transparent 100%);
 }
 
 .navigation-bar__pointer {
@@ -112,4 +82,19 @@
 
 .navigation-bar__item[aria-current='page'] {
   font-weight: var(--wght-primary);
+}
+
+.navigation-bar__blur {
+  inset-block: 0;
+
+  width: var(--navigation-bar-fade-gap);
+  max-width: calc((100% - var(--navigation-bar-item-width)) / 2);
+}
+
+.navigation-bar__blur--left {
+  left: 0;
+}
+
+.navigation-bar__blur--right {
+  right: 0;
 }

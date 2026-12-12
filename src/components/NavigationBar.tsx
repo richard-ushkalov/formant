@@ -1,3 +1,4 @@
+import { ProgressiveBlur } from '../black-water/index.ts';
 import './navigation-bar.css';
 
 type Section = 'albums' | 'tracks' | 'artists' | 'playlists';
@@ -28,6 +29,14 @@ export const NavigationBar = ({ section }: NavigationBarProps) => {
           >{item}</li>)
         )}
       </ul>
+      <ProgressiveBlur
+        className='navigation-bar__blur navigation-bar__blur--left'
+        direction='right'
+      />
+      <ProgressiveBlur
+        className='navigation-bar__blur navigation-bar__blur--right'
+        direction='left'
+      />
     </nav>
   );
 };
