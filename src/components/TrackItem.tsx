@@ -9,6 +9,9 @@ type TrackItemProps = {
 };
 
 export const TrackItem = ({ track }: TrackItemProps) => {
+  const coverUrl = (size: number) =>
+    track.artworkUrl100.replace('100x100bb', `${size}x${size}bb`);
+
   return (
     <li className='track-item'>
       <div className='track-item__info'>
@@ -16,7 +19,14 @@ export const TrackItem = ({ track }: TrackItemProps) => {
         <p className='track-item__artist'>{track.artistName}</p>
       </div>
       <div className='track-item__artwork'>
-        <img className='track-item__cover' src={track.artworkUrl100} alt='' />
+        <div className='track-item__cover'>
+          <img
+            className='track-item__image'
+            src={coverUrl(600)}
+            srcSet={`${coverUrl(600)} 2x, ${coverUrl(900)} 3x`}
+            alt=''
+          />
+        </div>
         <IconButton
           className='track-item__more'
           label={`More options for ${track.trackName}`}
