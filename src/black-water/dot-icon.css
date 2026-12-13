@@ -2,6 +2,7 @@
   --led-step: 16ms;
   --led-fade: 90ms;
   --led-press: 140ms;
+  --led-spin: 960ms;
 
   width: calc(11em / 17);
   height: calc(11em / 17);
@@ -26,6 +27,35 @@
   }
 }
 
+.dot-icon--spin .dot-icon__dot {
+  animation: dot-icon-spin var(--led-spin) linear infinite;
+
+  animation-delay: calc(
+    var(--turn) * var(--led-spin) - var(--led-spin)
+  );
+}
+
+@keyframes dot-icon-spin {
+  0% {
+    opacity: 1;
+  }
+
+  45%,
+  100% {
+    opacity: 0.18;
+  }
+}
+
+@keyframes dot-icon-breathe {
+  from {
+    opacity: 0.3;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
 .icon-button:active .dot-icon {
   opacity: 0.3;
   transition-duration: 0s;
@@ -35,5 +65,9 @@
   .dot-icon,
   .dot-icon--morph .dot-icon__dot {
     transition: none;
+  }
+
+  .dot-icon--spin .dot-icon__dot {
+    animation: dot-icon-breathe 1.6s ease-in-out infinite alternate;
   }
 }
