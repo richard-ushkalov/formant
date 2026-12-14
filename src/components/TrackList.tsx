@@ -13,5 +13,5 @@ export const TrackList = ({ tracks }: TrackListProps) => {
     <ul className='track-list'>
       {tracks.map(track => <TrackItem key={track.trackId} track={track} />)}
     </ul>
-  )
+  );
 };
