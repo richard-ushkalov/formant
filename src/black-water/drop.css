@@ -1,0 +1,8 @@
+.drop {
+  z-index: -1;
+
+  background-color: var(--color-ink);
+  border-radius: inherit;
+
+  pointer-events: none;
+}

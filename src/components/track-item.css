@@ -1,0 +1,120 @@
+.track-item {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-gap);
+
+  width: 100%;
+
+  font-family: var(--font-text);
+  font-size: var(--text-label);
+  color: var(--color-muted);
+  text-transform: uppercase;
+  list-style-type: none;
+}
+
+.track-item::before {
+  content: '';
+
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+
+  height: 1px;
+
+  background-color: var(--color-muted);
+}
+
+.track-item__info {
+  display: flex;
+  justify-content: space-between;
+
+  width: 100%;
+
+  padding-inline: var(--space-gap);
+}
+
+.track-item__artwork {
+  position: relative;
+
+  width: 70%;
+
+  padding-bottom: var(--space-gap);
+}
+
+.track-item__cover {
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  height: 300px;
+}
+
+.track-item__cover::after {
+  content: '';
+
+  position: absolute;
+  inset: 0;
+
+  background: url('../assets/noise.png');
+  background-size: 96px 96px;
+
+  opacity: 0.25;
+  mix-blend-mode: overlay;
+
+  pointer-events: none;
+}
+
+.track-item__image {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: inherit;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .track-item__cover {
+      animation: track-item-drum linear both;
+      animation-timeline: view();
+    }
+  }
+}
+
+@keyframes track-item-drum {
+  0% {
+    height: 50px;
+
+    object-position: top;
+
+    transform-origin: top;
+    transform: perspective(800px) rotateX(-35deg);
+  }
+
+  50% {
+    height: 300px;
+
+    object-position: center;
+
+    transform: none;
+  }
+
+  100% {
+    height: 50px;
+
+    object-position: bottom;
+
+    transform-origin: top;
+    transform: perspective(800px) rotateX(35deg);
+  }
+}
+
+.track-item__more {
+  position: absolute;
+  top: 0;
+  right: 0;
+}

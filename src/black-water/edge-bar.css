@@ -1,0 +1,37 @@
+.edge-bar {
+  position: fixed;
+  right: 0;
+  left: 0;
+  z-index: 10;
+
+  display: flex;
+  justify-content: center;
+
+  pointer-events: none;
+}
+
+.edge-bar__blur {
+  inset-inline: 0;
+}
+
+.edge-bar--top .edge-bar__blur {
+  top: calc(-1 * var(--edge-offset));
+  bottom: 50%;
+}
+
+.edge-bar--bottom .edge-bar__blur {
+  top: 50%;
+  bottom: calc(-1 * var(--edge-offset));
+}
+
+.edge-bar--top {
+  --edge-offset: max(var(--space-panel), env(safe-area-inset-top, 0px));
+
+  top: var(--edge-offset);
+}
+
+.edge-bar--bottom {
+  --edge-offset: max(var(--space-panel), env(safe-area-inset-bottom, 0px));
+
+  bottom: var(--edge-offset);
+}
