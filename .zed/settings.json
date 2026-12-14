@@ -13,9 +13,10 @@
       "format_on_save": "on"
     },
     "CSS": {
-      "formatter": {
-        "language_server": { "name": "oxfmt" }
-      },
+      "formatter": [
+        { "code_action": "source.fixAll.stylelint" },
+        { "language_server": { "name": "oxfmt" } }
+      ],
       "format_on_save": "on"
     },
     "JSON": {
