@@ -1,6 +1,7 @@
 import './navigation-bar.css';
 
 import { Drop, ProgressiveBlur } from '../black-water/index.ts';
+import type { CSSProperties } from 'react';
 
 type Section = 'albums' | 'tracks' | 'artists' | 'playlists';
 
@@ -20,8 +21,8 @@ export const NavigationBar = ({ section }: NavigationBarProps) => {
       <ul
         className='navigation-bar__list'
         style={{
-          transform: `translateX(calc(50% - var(--navigation-bar-item-width) / 2 - ${index} * (var(--navigation-bar-item-width) + var(--space-gap))))`,
-        }}
+          '--index': index
+        } as CSSProperties}
       >
         {sections.map(item => (
           <li

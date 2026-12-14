@@ -70,6 +70,8 @@
 
   list-style-type: none;
 
+  transform: translateX(calc(50% - var(--navigation-bar-item-width) / 2 - var(--index) * (var(--navigation-bar-item-width) + var(--space-gap))));
+
   transition: transform var(--duration-drop) var(--ease-drop);
 }
 
