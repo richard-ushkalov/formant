@@ -8,10 +8,15 @@ type ProgressiveBlurProps = {
 const layers = [1, 2, 4, 8];
 const step = 100 / layers.length;
 
-export const ProgressiveBlur = ({ className, direction }: ProgressiveBlurProps) => {
+export const ProgressiveBlur = ({
+  className,
+  direction,
+}: ProgressiveBlurProps) => {
   return (
     <div
-      className={className ? `progressive-blur ${className}` : 'progressive-blur'}
+      className={
+        className ? `progressive-blur ${className}` : 'progressive-blur'
+      }
       aria-hidden='true'
     >
       {layers.map((blur, index) => {

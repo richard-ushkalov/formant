@@ -5,10 +5,5 @@ type DropProps = {
 };
 
 export const Drop = ({ className }: DropProps) => {
-  return (
-    <span
-      className={`drop ${className}`}
-      aria-hidden='true'
-    />
-  );
+  return <span className={`drop ${className}`} aria-hidden='true' />;
 };

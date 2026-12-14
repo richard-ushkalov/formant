@@ -9,12 +9,12 @@
   --radius-control: calc(var(--size-control) / 2);
   --radius-panel: calc(var(--size-control) / 2 + var(--space-inset));
 
-  --color-page: #FFFFFF;
+  --color-page: #ffffff;
   --color-ink: #000000;
-  --color-inside-ink: #FFFFFF;
-  --color-muted: #5E5E5E;
+  --color-inside-ink: #ffffff;
+  --color-muted: #5e5e5e;
   --color-muted-inside-ink: #888888;
-  --color-accent: #EE600E;
+  --color-accent: #ee600e;
 
   --font-display: 'Handjet Variable', monospace;
   --font-text: 'Inter Variable', system-ui, sans-serif;

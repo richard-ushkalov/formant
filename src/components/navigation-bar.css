@@ -17,7 +17,9 @@
 
   font-family: var(--font-display);
   font-size: var(--text-display);
-  font-variation-settings: 'ELSH' var(--handjet-shape), 'ELGR' var(--handjet-grid);
+  font-variation-settings:
+    'ELSH' var(--handjet-shape),
+    'ELGR' var(--handjet-grid);
   color: var(--color-inside-ink);
   text-transform: uppercase;
 
@@ -70,7 +72,12 @@
 
   list-style-type: none;
 
-  transform: translateX(calc(50% - var(--navigation-bar-item-width) / 2 - var(--index) * (var(--navigation-bar-item-width) + var(--space-gap))));
+  transform: translateX(
+    calc(
+      50% - var(--navigation-bar-item-width) / 2 - var(--index) *
+        (var(--navigation-bar-item-width) + var(--space-gap))
+    )
+  );
 
   transition: transform var(--duration-drop) var(--ease-drop);
 }

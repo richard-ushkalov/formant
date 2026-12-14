@@ -1,5 +1,4 @@
 import './dot-icon.css';
-
 import type { CSSProperties } from 'react';
 
 type DotIconProps = {
@@ -45,10 +44,12 @@ export const DotIcon = ({ rows, motion }: DotIconProps) => {
               cy={centerOffset + cellSize * y}
               r={radius}
               fillOpacity={symbol === '#' ? 1 : Number(symbol) / 10}
-              style={{
-                '--row': y,
-                '--turn': turn,
-              } as CSSProperties}
+              style={
+                {
+                  '--row': y,
+                  '--turn': turn,
+                } as CSSProperties
+              }
             />
           );
         });

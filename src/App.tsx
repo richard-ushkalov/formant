@@ -2,12 +2,13 @@ import { useEffect, useState } from 'react';
 
 import type { Track } from './types.ts';
 
-import { trackIds } from './data.ts';
 import { lookupTracks } from './api.ts';
+import { trackIds } from './data.ts';
+
+import { EdgeBar } from './black-water/index.ts';
 
 import { NavigationBar } from './components/NavigationBar.tsx';
 import { TrackList } from './components/TrackList.tsx';
-import { EdgeBar } from './black-water/index.ts';
 
 export const App = () => {
   const [tracks, setTracks] = useState<Track[]>([]);

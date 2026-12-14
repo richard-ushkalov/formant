@@ -26,19 +26,13 @@
 }
 
 .edge-bar--top {
-  --edge-offset: max(
-    var(--space-panel),
-    env(safe-area-inset-top, 0px)
-  );
+  --edge-offset: max(var(--space-panel), env(safe-area-inset-top, 0px));
 
   top: var(--edge-offset);
 }
 
 .edge-bar--bottom {
-  --edge-offset: max(
-    var(--space-panel),
-    env(safe-area-inset-bottom, 0px)
-  );
+  --edge-offset: max(var(--space-panel), env(safe-area-inset-bottom, 0px));
 
   bottom: var(--edge-offset);
 }

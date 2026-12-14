@@ -1,6 +1,6 @@
 import './edge-bar.css';
-
 import type { ReactNode } from 'react';
+
 import { ProgressiveBlur } from './ProgressiveBlur.tsx';
 
 type EdgeBarProps = {

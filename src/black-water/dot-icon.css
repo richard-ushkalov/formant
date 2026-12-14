@@ -16,9 +16,7 @@
 .dot-icon--morph .dot-icon__dot {
   opacity: 1;
 
-  transition:
-    opacity var(--led-fade) linear
-    calc(var(--row) * var(--led-step));
+  transition: opacity var(--led-fade) linear calc(var(--row) * var(--led-step));
 }
 
 @starting-style {
@@ -30,9 +28,7 @@
 .dot-icon--spin .dot-icon__dot {
   animation: dot-icon-spin var(--led-spin) linear infinite;
 
-  animation-delay: calc(
-    var(--turn) * var(--led-spin) - var(--led-spin)
-  );
+  animation-delay: calc(var(--turn) * var(--led-spin) - var(--led-spin));
 }
 
 @keyframes dot-icon-spin {
