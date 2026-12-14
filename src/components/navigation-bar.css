@@ -8,6 +8,8 @@
   overflow: hidden;
   clip-path: inset(0 round var(--radius-panel));
 
+  isolation: isolate;
+
   width: var(--navigation-bar-item-width);
   height: var(--size-control);
 
