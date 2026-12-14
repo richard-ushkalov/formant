@@ -1,0 +1,37 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "singleQuote": true,
+  "jsxSingleQuote": true,
+  "arrowParens": "avoid",
+  "semi": true,
+  "trailingComma": "all",
+  "printWidth": 80,
+  "sortImports": {
+    "newlinesBetween": true,
+    "sortSideEffects": false,
+    "groups": [
+      "builtin",
+      "external",
+      "type",
+      ["parent", "sibling", "index"],
+      "black-water",
+      "components",
+      "style",
+      "unknown"
+    ],
+    "customGroups": [
+      {
+        "groupName": "black-water",
+        "elementNamePattern": ["**/black-water/**"],
+        "modifiers": ["value"]
+      },
+      {
+        "groupName": "components",
+        "elementNamePattern": ["**/*.tsx"],
+        "modifiers": ["value"]
+      }
+    ]
+  },
+  "sortPackageJson": false,
+  "ignorePatterns": []
+}
