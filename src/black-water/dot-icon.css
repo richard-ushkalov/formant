@@ -10,6 +10,7 @@
   fill: currentColor;
 
   opacity: 1;
+
   transition: opacity var(--led-press) linear;
 }
 
@@ -27,7 +28,6 @@
 
 .dot-icon--spin .dot-icon__dot {
   animation: dot-icon-spin var(--led-spin) linear infinite;
-
   animation-delay: calc(var(--turn) * var(--led-spin) - var(--led-spin));
 }
 
@@ -54,6 +54,7 @@
 
 .icon-button:active .dot-icon {
   opacity: 0.3;
+
   transition-duration: 0s;
 }
 

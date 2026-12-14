@@ -1,14 +1,13 @@
 .edge-bar {
   position: fixed;
-  left: 0;
   right: 0;
+  left: 0;
+  z-index: 10;
 
   display: flex;
   justify-content: center;
 
   pointer-events: none;
-
-  z-index: 10;
 }
 
 .edge-bar__blur {
