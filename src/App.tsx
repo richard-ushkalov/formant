@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-import type { Track } from './types.ts';
+import type { Track, LocalTrack, ITunesTrack } from './types.ts';
 
 import { lookupTracks } from './api.ts';
 import { trackIds } from './data.ts';
@@ -13,14 +13,16 @@ import {
   type Status,
 } from './black-water/index.ts';
 
+import { AddTracksButton } from './components/AddTracksButton.tsx';
 import { NavigationBar } from './components/NavigationBar.tsx';
 import { TrackList } from './components/TrackList.tsx';
 
 export const App = () => {
-  const [tracks, setTracks] = useState<Track[]>([]);
+  const [itunesTracks, setItunesTracks] = useState<ITunesTrack[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [showLoading, setShowLoading] = useState(false);
+  const [localTracks, setLocalTracks] = useState<LocalTrack[]>([]);
 
   useEffect(() => {
     let ignore = false;
@@ -36,7 +38,7 @@ export const App = () => {
           return;
         }
 
-        setTracks(found);
+        setItunesTracks(found);
       } catch (err) {
         if (ignore) {
           return;
@@ -62,6 +64,7 @@ export const App = () => {
   }, []);
 
   let status: Status | null = null;
+  const tracks: Track[] = [...itunesTracks, ...localTracks];
 
   if (showLoading) {
     status = {
@@ -74,6 +77,15 @@ export const App = () => {
     status = { message: 'No tracks found' };
   }
 
+  const handleFilesSelected = (files: File[]) => {
+    const added: LocalTrack[] = files.map(file => ({
+      trackId: crypto.randomUUID(),
+      file,
+    }));
+
+    setLocalTracks(previous => [...previous, ...added]);
+  };
+
   return (
     <div className='layout'>
       <EdgeBar edge='top'>
@@ -82,6 +94,8 @@ export const App = () => {
       </EdgeBar>
 
       <TrackList tracks={tracks} />
+
+      <AddTracksButton onFilesSelected={handleFilesSelected} />
     </div>
   );
 };

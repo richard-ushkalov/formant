@@ -31,10 +31,20 @@
 .track-item__info {
   display: flex;
   justify-content: space-between;
+  gap: var(--space-gap);
 
   width: 100%;
 
   padding-inline: var(--space-gap);
+}
+
+.track-item__title {
+  min-width: 0;
+  white-space: nowrap;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
 }
 
 .track-item__artwork {

@@ -8,6 +8,17 @@ type TrackItemProps = {
 };
 
 export const TrackItem = ({ track }: TrackItemProps) => {
+  if ('file' in track) {
+    return (
+      <li className='track-item'>
+        <div className='track-item__info'>
+          <p className='track-item__title'>{track.file.name}</p>
+          <p className='track-item__artist'>unknown</p>
+        </div>
+      </li>
+    );
+  }
+
   const coverUrl = (size: number) =>
     track.artworkUrl100.replace('100x100bb', `${size}x${size}bb`);
 

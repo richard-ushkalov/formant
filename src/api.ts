@@ -1,6 +1,8 @@
-import type { Track } from './types.ts';
+import type { ITunesTrack } from './types.ts';
 
-export const lookupTracks = async (trackIds: number[]): Promise<Track[]> => {
+export const lookupTracks = async (
+  trackIds: number[],
+): Promise<ITunesTrack[]> => {
   const params = new URLSearchParams({ id: trackIds.join(',') });
 
   const response = await fetch(`https://itunes.apple.com/lookup?${params}`);
