@@ -4,3 +4,4 @@ export { IconButton } from './IconButton.tsx';
 export { Drop } from './Drop.tsx';
 export { DotIcon } from './DotIcon.tsx';
 export { more, ring } from './glyphs.ts';
+export { StatusDrop, type Status } from './StatusDrop.tsx';
