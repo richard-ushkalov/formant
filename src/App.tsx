@@ -5,7 +5,13 @@ import type { Track } from './types.ts';
 import { lookupTracks } from './api.ts';
 import { trackIds } from './data.ts';
 
-import { EdgeBar } from './black-water/index.ts';
+import {
+  DotIcon,
+  EdgeBar,
+  ring,
+  StatusDrop,
+  type Status,
+} from './black-water/index.ts';
 
 import { NavigationBar } from './components/NavigationBar.tsx';
 import { TrackList } from './components/TrackList.tsx';
@@ -14,9 +20,13 @@ export const App = () => {
   const [tracks, setTracks] = useState<Track[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [showLoading, setShowLoading] = useState(false);
 
   useEffect(() => {
     let ignore = false;
+    const timerId = setTimeout(() => {
+      setShowLoading(true);
+    }, 400);
 
     const load = async () => {
       try {
@@ -34,8 +44,11 @@ export const App = () => {
 
         setError(err instanceof Error ? err.message : String(err));
       } finally {
+        window.clearTimeout(timerId);
+
         if (!ignore) {
           setIsLoading(false);
+          setShowLoading(false);
         }
       }
     };
@@ -44,25 +57,29 @@ export const App = () => {
 
     return () => {
       ignore = true;
+      window.clearTimeout(timerId);
     };
   }, []);
 
-  let status = null;
-  if (isLoading) {
-    status = 'Loading';
+  let status: Status | null = null;
+
+  if (showLoading) {
+    status = {
+      message: 'Loading',
+      icon: <DotIcon rows={ring} motion='spin' />,
+    };
   } else if (error !== null) {
-    status = "Couldn't load tracks";
-  } else if (tracks.length === 0) {
-    status = 'No tracks found';
+    status = { message: "Couldn't load tracks" };
+  } else if (!isLoading && tracks.length === 0) {
+    status = { message: 'No tracks found' };
   }
 
   return (
     <div className='layout'>
       <EdgeBar edge='top'>
+        <StatusDrop status={status} />
         <NavigationBar section='tracks' />
       </EdgeBar>
-
-      {status !== null && <p>{status}</p>}
 
       <TrackList tracks={tracks} />
     </div>
