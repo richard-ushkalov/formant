@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import type { Track, LocalTrack, ITunesTrack } from './types.ts';
 
@@ -23,6 +23,7 @@ export const App = () => {
   const [error, setError] = useState<string | null>(null);
   const [showLoading, setShowLoading] = useState(false);
   const [localTracks, setLocalTracks] = useState<LocalTrack[]>([]);
+  const audioRef = useRef<HTMLAudioElement>(null);
 
   useEffect(() => {
     let ignore = false;
@@ -86,6 +87,21 @@ export const App = () => {
     setLocalTracks(previous => [...previous, ...added]);
   };
 
+  const firstTrackFile = localTracks[0]?.file;
+
+  useEffect(() => {
+    const audio = audioRef.current;
+
+    if (!firstTrackFile || !audio) return;
+
+    const src = URL.createObjectURL(firstTrackFile);
+    audio.src = src;
+
+    return () => {
+      URL.revokeObjectURL(src);
+    };
+  }, [firstTrackFile]);
+
   return (
     <div className='layout'>
       <EdgeBar edge='top'>
@@ -94,6 +110,8 @@ export const App = () => {
       </EdgeBar>
 
       <TrackList tracks={tracks} />
+
+      <audio controls ref={audioRef} />
 
       <AddTracksButton onFilesSelected={handleFilesSelected} />
     </div>
