@@ -1,0 +1,216 @@
+@property --track-start {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@property --track-end {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.track-item {
+  --cover-height: clamp(180px, 342px - 10vw, 300px);
+  --slot-height: var(--cover-height);
+  --top-shift: 0px;
+  --bottom-shift: 0px;
+
+  position: relative;
+
+  width: 100%;
+  height: calc(var(--slot-height) + 1lh + 3 * var(--space-gap));
+
+  font-family: var(--font-text);
+  font-size: var(--text-label);
+  color: var(--color-muted);
+  text-transform: uppercase;
+
+  transition:
+    height var(--duration-drop) ease-in-out,
+    visibility var(--duration-drop);
+}
+
+.track-item[inert] {
+  height: 0;
+
+  visibility: hidden;
+}
+
+.track-item__content {
+  position: absolute;
+  inset: var(--top-shift) 0 calc(-1 * var(--bottom-shift));
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  overflow: clip;
+}
+
+.track-item__content::before {
+  content: '';
+
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+
+  height: 1px;
+
+  background-color: var(--color-muted);
+}
+
+.track-item__select {
+  position: absolute;
+  inset: var(--space-gap) 0 0;
+  z-index: 1;
+}
+
+.track-item__select:focus-visible {
+  outline-offset: -2px;
+}
+
+.track-item__info {
+  display: flex;
+  flex: none;
+  justify-content: space-between;
+  gap: var(--space-gap);
+
+  width: 100%;
+
+  padding: var(--space-gap);
+}
+
+.track-item__title,
+.track-item__artist {
+  min-width: 0;
+  white-space: nowrap;
+
+  overflow: hidden;
+
+  text-transform: uppercase;
+
+  text-overflow: ellipsis;
+}
+
+.track-item__artist {
+  max-width: 50%;
+}
+
+.track-item__artwork {
+  position: relative;
+
+  flex: 1;
+
+  width: 70%;
+  min-height: 0;
+
+  margin-bottom: var(--space-gap);
+
+  overflow-y: clip;
+}
+
+.track-item__cover {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+}
+
+.track-item__cover:empty {
+  background-color: var(--color-muted);
+}
+
+.track-item__cover::after {
+  content: '';
+
+  position: absolute;
+  inset: 0;
+
+  background: url('../assets/noise.png');
+  background-size: 96px 96px;
+
+  opacity: 0.25;
+  mix-blend-mode: overlay;
+
+  pointer-events: none;
+}
+
+.track-item__image {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: inherit;
+}
+
+.track-item__more {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 2;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: entry 0% exit 0%) {
+    .track-item {
+      --slot-height: calc(var(--cover-height) * 0.64);
+      --travel: min(9svh, (var(--slot-height) - var(--size-hit)) / 2);
+      --top-shift: calc(sin(var(--track-start)) * var(--travel));
+      --bottom-shift: calc(sin(var(--track-end)) * var(--travel));
+
+      view-timeline: --row;
+      view-timeline-inset: -25%;
+
+      animation:
+        track-start linear both,
+        track-end linear both;
+      animation-timeline: --row;
+      animation-range:
+        entry 0% exit 0%,
+        entry 100% exit 100%;
+    }
+
+    .track-item__cover {
+      transform-origin: top;
+
+      animation: track-item-drum linear both;
+      animation-timeline: --row;
+      animation-range: entry 50% exit 50%;
+    }
+  }
+}
+
+@keyframes track-start {
+  from {
+    --track-start: -0.25turn;
+  }
+
+  to {
+    --track-start: 1.25turn;
+  }
+}
+
+@keyframes track-end {
+  from {
+    --track-end: -0.25turn;
+  }
+
+  to {
+    --track-end: 1.25turn;
+  }
+}
+
+@keyframes track-item-drum {
+  from {
+    object-position: top;
+
+    transform: perspective(1600px) rotateX(-52.5deg);
+  }
+
+  to {
+    object-position: bottom;
+
+    transform: perspective(1600px) rotateX(52.5deg);
+  }
+}

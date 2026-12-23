@@ -1,0 +1,48 @@
+.icon-button {
+  --icon-button-size: var(--size-control);
+
+  isolation: isolate;
+
+  display: inline-grid;
+  place-items: center;
+
+  width: var(--size-hit);
+  height: var(--size-hit);
+
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  font-variation-settings:
+    'ELSH' var(--handjet-shape),
+    'ELGR' var(--handjet-grid);
+  color: var(--color-inside-ink);
+
+  border-radius: var(--radius-drop);
+
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.icon-button--small {
+  --icon-button-size: var(--size-drop-small);
+}
+
+.icon-button:disabled {
+  color: var(--color-muted-inside-ink);
+
+  cursor: default;
+}
+
+.icon-button__drop,
+.icon-button__icon {
+  grid-area: 1 / 1;
+
+  width: var(--icon-button-size);
+  height: var(--icon-button-size);
+}
+
+.icon-button__icon {
+  display: grid;
+  place-items: center;
+
+  overflow: hidden;
+}

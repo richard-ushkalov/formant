@@ -1,0 +1,95 @@
+@property --status-cut {
+  syntax: '<length-percentage>';
+  inherits: true;
+  initial-value: 50%;
+}
+
+.status-drop {
+  --status-cut-bounce-in: cubic-bezier(0.78, 0, 0.62, 1.31);
+  --status-cut-bounce-out: cubic-bezier(0.28, 0, 0.22, 1);
+  --transform-bounce-in: cubic-bezier(0.32, 0.66, 0.38, 1.27);
+  --transform-bounce-out: cubic-bezier(0.75, 0, 0.75, 1);
+  --status-cut: var(--status-closed);
+  --status-closed: calc((100% - var(--size-control)) / 2);
+  --status-inset: calc(2 * var(--space-gap));
+
+  position: absolute;
+  top: calc(100% + var(--space-gap));
+  isolation: isolate;
+
+  display: none;
+
+  width: max-content;
+  min-width: var(--size-control);
+  max-width: min(var(--width-column), 100% - 2 * var(--space-gap));
+
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  font-variation-settings:
+    'ELSH' var(--handjet-shape),
+    'ELGR' var(--handjet-grid);
+  color: var(--color-inside-ink);
+  text-align: center;
+  text-transform: uppercase;
+
+  border-radius: var(--radius-drop);
+
+  clip-path: inset(0 var(--status-cut) round var(--radius-drop));
+
+  transform: translateY(calc(-100% - var(--space-gap)));
+
+  transition:
+    --status-cut var(--status-cut-bounce-out),
+    transform var(--transform-bounce-out),
+    display allow-discrete;
+  transition-duration: var(--duration-drop);
+}
+
+.status-drop[data-visible='true'] {
+  --status-cut: 0%;
+
+  display: block;
+
+  transform: translateY(0);
+
+  transition-timing-function:
+    var(--status-cut-bounce-in), var(--transform-bounce-in), linear;
+}
+
+.status-drop__drop {
+  position: absolute;
+  inset: 0 min(0px, var(--status-cut));
+}
+
+@starting-style {
+  .status-drop[data-visible='true'] {
+    --status-cut: var(--status-closed);
+
+    transform: translateY(calc(-100% - var(--space-gap)));
+  }
+}
+
+.status-drop__content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-gap);
+
+  min-height: var(--size-control);
+
+  padding-inline: var(--status-inset);
+}
+
+.status-drop__blur {
+  inset-block: 0;
+
+  width: min(var(--status-inset), 50% - var(--status-cut));
+}
+
+.status-drop__blur--left {
+  left: var(--status-cut);
+}
+
+.status-drop__blur--right {
+  right: var(--status-cut);
+}

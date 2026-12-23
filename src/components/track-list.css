@@ -1,0 +1,11 @@
+.track-list {
+  isolation: isolate;
+
+  width: 100%;
+
+  padding-block: calc(50svh - var(--space-gap)) 50svh;
+
+  overflow-anchor: none;
+
+  list-style-type: none;
+}

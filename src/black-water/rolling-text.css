@@ -1,0 +1,70 @@
+.rolling-text {
+  position: relative;
+
+  display: inline-block;
+
+  white-space: pre;
+}
+
+.rolling-text__accessible {
+  position: absolute;
+
+  width: 1px;
+  height: 1px;
+
+  overflow: hidden;
+
+  clip-path: inset(50%);
+}
+
+.rolling-text__reel {
+  display: flex;
+  align-items: center;
+
+  overflow: clip;
+}
+
+.rolling-text__cell {
+  display: grid;
+  justify-items: center;
+  grid-template-columns: minmax(0, 1fr);
+
+  overflow: clip;
+
+  animation: rolling-text-size var(--duration-drop) var(--ease-drop) both;
+}
+
+.rolling-text__in,
+.rolling-text__out {
+  grid-area: 1 / 1;
+
+  width: max-content;
+
+  animation: rolling-text-in var(--duration-drop) var(--ease-drop) both;
+}
+
+.rolling-text__out {
+  animation-name: rolling-text-out;
+}
+
+@keyframes rolling-text-size {
+  from {
+    width: var(--from-width);
+  }
+
+  to {
+    width: var(--to-width);
+  }
+}
+
+@keyframes rolling-text-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes rolling-text-out {
+  to {
+    transform: translateY(-100%);
+  }
+}
