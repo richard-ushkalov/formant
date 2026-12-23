@@ -2,25 +2,17 @@ import { useEffect, useRef, useState } from 'react';
 
 import type { LocalTrack, Track } from './types.ts';
 
-import { getPlaybackAction } from './playback.ts';
+import { getPlaybackAction, getQueueTracks } from './playback.ts';
 
 export type PlaybackNotice = { kind: 'playback' | 'unavailable' };
 
 export const useAudioPlayer = (localTracks: LocalTrack[]) => {
   const audioRef = useRef<HTMLAudioElement>(null);
-  const [currentId, setCurrentId] = useState<string | null>(null);
+  const [currentId, setCurrentId] = useState<string>();
   const [isPlaying, setIsPlaying] = useState(false);
   const [notice, setNotice] = useState<PlaybackNotice | null>(null);
 
-  const first = localTracks[0];
-  const currentTrack =
-    localTracks.find(track => track.trackId === currentId) ?? first;
-
-  useEffect(() => {
-    const audio = audioRef.current;
-    if (!audio || !first || audio.src) return;
-    audio.src = URL.createObjectURL(first.file);
-  }, [first]);
+  const { currentTrack, nextTrack } = getQueueTracks(localTracks, currentId);
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -32,6 +24,11 @@ export const useAudioPlayer = (localTracks: LocalTrack[]) => {
     };
   }, []);
 
+  const reportFailure = () => {
+    setIsPlaying(false);
+    setNotice({ kind: 'playback' });
+  };
+
   const selectTrack = async (track: Track) => {
     const audio = audioRef.current;
     if (!audio) return;
@@ -39,7 +36,7 @@ export const useAudioPlayer = (localTracks: LocalTrack[]) => {
     const action = getPlaybackAction(
       track,
       localTracks,
-      audio.src ? currentTrack : undefined,
+      audio.src && !audio.error ? currentTrack : undefined,
       audio.paused,
     );
     if (action.type === 'unavailable') {
@@ -65,9 +62,11 @@ export const useAudioPlayer = (localTracks: LocalTrack[]) => {
     } catch (error) {
       if (audio.src !== requestedSrc) return;
       if (error instanceof DOMException && error.name === 'AbortError') return;
-      setNotice({ kind: 'playback' });
+      reportFailure();
     }
   };
+
+  const playNext = nextTrack ? () => selectTrack(nextTrack) : undefined;
 
   const audioProps = {
     ref: audioRef,
@@ -76,15 +75,25 @@ export const useAudioPlayer = (localTracks: LocalTrack[]) => {
       setNotice(null);
     },
     onPause: () => setIsPlaying(false),
-    onEnded: () => setIsPlaying(false),
+    onEnded: () => {
+      if (!audioRef.current?.ended) return;
+      setIsPlaying(false);
+      if (playNext) void playNext();
+    },
     onEmptied: () => setIsPlaying(false),
     onError: () => {
       const error = audioRef.current?.error;
       if (error && error.code !== MediaError.MEDIA_ERR_ABORTED) {
-        setIsPlaying(false);
-        setNotice({ kind: 'playback' });
+        reportFailure();
       }
     },
   };
-  return { currentTrack, isPlaying, selectTrack, audioProps, notice };
+  return {
+    currentTrack,
+    isPlaying,
+    selectTrack,
+    playNext,
+    audioProps,
+    notice,
+  };
 };

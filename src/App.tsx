@@ -12,7 +12,7 @@ import { usePlayerStatus } from './usePlayerStatus.tsx';
 export const App = () => {
   const { tracks, localTracks, addFiles, empty, catalogState } =
     useTrackLibrary();
-  const { currentTrack, isPlaying, selectTrack, audioProps, notice } =
+  const { currentTrack, isPlaying, selectTrack, playNext, audioProps, notice } =
     useAudioPlayer(localTracks);
   const status = usePlayerStatus(catalogState, empty, notice);
   const displayedTrack = currentTrack ?? tracks[0];
@@ -41,6 +41,7 @@ export const App = () => {
           track={displayedTrack}
           isPlaying={isPlaying}
           onToggle={() => selectTrack(displayedTrack)}
+          onNext={playNext}
         />
       )}
       <AddTracksButton onFilesSelected={addFiles} />

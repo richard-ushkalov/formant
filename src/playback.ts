@@ -6,6 +6,18 @@ type PlaybackAction =
 
 const normalize = (text: string) => text.normalize().trim().toLowerCase();
 
+export const getQueueTracks = (queue: LocalTrack[], currentId?: string) => {
+  const index =
+    currentId === undefined
+      ? 0
+      : queue.findIndex(track => track.trackId === currentId);
+
+  return {
+    currentTrack: index < 0 ? undefined : queue[index],
+    nextTrack: index < 0 ? undefined : queue[index + 1],
+  };
+};
+
 const resolveLocalTrack = (track: Track, files: LocalTrack[]) => {
   if ('file' in track) return track;
 

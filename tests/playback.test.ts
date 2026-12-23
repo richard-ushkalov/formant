@@ -3,7 +3,7 @@ import { test } from 'node:test';
 
 import type { ITunesTrack, LocalTrack } from '../src/types.ts';
 
-import { getPlaybackAction } from '../src/playback.ts';
+import { getPlaybackAction, getQueueTracks } from '../src/playback.ts';
 
 const catalog: ITunesTrack = {
   trackId: 7,
@@ -50,4 +50,34 @@ test('selecting a different file with identical tags still switches the source',
     type: 'switch',
     track: second,
   });
+});
+
+test('an empty queue has no current track or next action', () => {
+  assert.deepEqual(getQueueTracks([]), {
+    currentTrack: undefined,
+    nextTrack: undefined,
+  });
+});
+
+test('the queue follows import order even when metadata changes', () => {
+  const second = { ...local, trackId: 'second' };
+  const third = { ...local, trackId: 'third' };
+  assert.deepEqual(getQueueTracks([local, second]), {
+    currentTrack: local,
+    nextTrack: second,
+  });
+
+  const updated = { ...second, trackName: 'New title' };
+  const queue = [local, updated, third];
+  assert.deepEqual(getQueueTracks(queue, second.trackId), {
+    currentTrack: updated,
+    nextTrack: third,
+  });
+  assert.equal(getQueueTracks(queue, third.trackId).nextTrack, undefined);
+});
+
+test('appending a file makes it available at the old end of the queue', () => {
+  const added = { ...local, trackId: 'added' };
+  assert.equal(getQueueTracks([local], local.trackId).nextTrack, undefined);
+  assert.equal(getQueueTracks([local, added], local.trackId).nextTrack, added);
 });

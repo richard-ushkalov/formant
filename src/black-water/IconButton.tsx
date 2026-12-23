@@ -7,6 +7,7 @@ type IconButtonProps = {
   className?: string;
   size?: 'regular' | 'small';
   label: string;
+  disabled?: boolean;
   children: ReactNode;
   onClick?: () => void;
 };
@@ -15,6 +16,7 @@ export const IconButton = ({
   className,
   size = 'regular',
   label,
+  disabled,
   children,
   onClick,
 }: IconButtonProps) => {
@@ -29,6 +31,7 @@ export const IconButton = ({
         .join(' ')}
       type='button'
       aria-label={label}
+      disabled={disabled}
       onClick={onClick}
     >
       <Drop className='icon-button__drop' />

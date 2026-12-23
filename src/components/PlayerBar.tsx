@@ -8,6 +8,7 @@ import {
   IconButton,
   Marquee,
   RollingText,
+  next,
   pause,
   play,
 } from '../black-water/index.ts';
@@ -16,9 +17,15 @@ type PlayerBarProps = {
   track: Track;
   isPlaying: boolean;
   onToggle: () => void;
+  onNext?: () => void;
 };
 
-export const PlayerBar = ({ track, isPlaying, onToggle }: PlayerBarProps) => (
+export const PlayerBar = ({
+  track,
+  isPlaying,
+  onToggle,
+  onNext,
+}: PlayerBarProps) => (
   <EdgeBar edge='bottom'>
     <div className='player-bar'>
       <div className='player-bar__label'>
@@ -31,11 +38,19 @@ export const PlayerBar = ({ track, isPlaying, onToggle }: PlayerBarProps) => (
         </Marquee>
       </div>
       <IconButton
-        className='player-bar__toggle'
+        className='player-bar__control'
         label={isPlaying ? 'Pause' : 'Play'}
         onClick={onToggle}
       >
         <DotIcon rows={isPlaying ? pause : play} motion='morph' />
+      </IconButton>
+      <IconButton
+        className='player-bar__control'
+        label='Next track'
+        disabled={!onNext}
+        onClick={onNext}
+      >
+        <DotIcon rows={next} />
       </IconButton>
     </div>
   </EdgeBar>

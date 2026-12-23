@@ -39,8 +39,12 @@
   inset: 0;
 }
 
-.player-bar__toggle {
+.player-bar__control {
   flex: none;
 
   margin: calc(-1 * var(--space-inset));
+}
+
+.player-bar__control + .player-bar__control {
+  margin-inline-start: calc(-1 * var(--space-inset) / 2);
 }

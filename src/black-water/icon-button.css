@@ -26,6 +26,12 @@
   --icon-button-size: var(--size-drop-small);
 }
 
+.icon-button:disabled {
+  color: var(--color-muted-inside-ink);
+
+  cursor: default;
+}
+
 .icon-button__drop,
 .icon-button__icon {
   grid-area: 1 / 1;
