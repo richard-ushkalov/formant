@@ -1,13 +1,17 @@
 export type Track = ITunesTrack | LocalTrack;
 
-export type ITunesTrack = {
-  trackId: number;
+type TrackInfo = {
   trackName: string;
   artistName: string;
+};
+
+export type ITunesTrack = TrackInfo & {
+  trackId: number;
   artworkUrl100: string;
 };
 
-export type LocalTrack = {
+export type LocalTrack = TrackInfo & {
   trackId: string;
   file: File;
+  artwork?: Blob;
 };

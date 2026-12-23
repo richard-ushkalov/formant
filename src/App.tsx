@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 
-import type { Track, LocalTrack, ITunesTrack } from './types.ts';
+import type { Track, ITunesTrack } from './types.ts';
 
 import { lookupTracks } from './api.ts';
 import { trackIds } from './data.ts';
+import { useLocalTracks } from './useLocalTracks.ts';
 
 import {
   DotIcon,
@@ -32,7 +33,7 @@ export const App = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [lookupError, setLookupError] = useState<string | null>(null);
   const [showLoading, setShowLoading] = useState(false);
-  const [localTracks, setLocalTracks] = useState<LocalTrack[]>([]);
+  const { localTracks, addFiles } = useLocalTracks();
   const [currentTrackId, setCurrentTrackId] = useState<string | null>(null);
   const [playbackFailed, setPlaybackFailed] = useState(false);
   const audioRef = useRef<HTMLAudioElement>(null);
@@ -93,20 +94,12 @@ export const App = () => {
   }
 
   const handleFilesSelected = (files: File[]) => {
-    const added: LocalTrack[] = files.map(file => ({
-      trackId: crypto.randomUUID(),
-      file,
-    }));
-
-    setLocalTracks(previous => [...previous, ...added]);
-
+    const first = addFiles(files);
     const audio = audioRef.current;
-    if (!audio) return;
+    if (!audio || audio.src || !first) return;
 
-    if (!audio.src && added[0]) {
-      setAudioSource(audio, added[0].file);
-      setCurrentTrackId(added[0].trackId);
-    }
+    setAudioSource(audio, first.file);
+    setCurrentTrackId(first.trackId);
   };
 
   const handleCurrentSelect = async (trackId: string) => {
