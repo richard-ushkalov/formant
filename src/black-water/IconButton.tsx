@@ -5,6 +5,7 @@ import { Drop } from './Drop.tsx';
 
 type IconButtonProps = {
   className?: string;
+  size?: 'regular' | 'small';
   label: string;
   children: ReactNode;
   onClick?: () => void;
@@ -12,13 +13,20 @@ type IconButtonProps = {
 
 export const IconButton = ({
   className,
+  size = 'regular',
   label,
   children,
   onClick,
 }: IconButtonProps) => {
   return (
     <button
-      className={className ? `icon-button ${className}` : 'icon-button'}
+      className={[
+        'icon-button',
+        size === 'small' && 'icon-button--small',
+        className,
+      ]
+        .filter(Boolean)
+        .join(' ')}
       type='button'
       aria-label={label}
       onClick={onClick}

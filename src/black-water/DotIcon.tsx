@@ -31,16 +31,19 @@ export const DotIcon = ({ rows, motion }: DotIconProps) => {
       aria-hidden='true'
     >
       {rows.map((row, y) => {
+        const offset = (gridSize - row.length) / 2;
+
         return [...row].map((symbol, x) => {
           if (symbol === '.') return null;
 
-          const turn = motion === 'spin' ? getTurn(x, y) : undefined;
+          const column = x + offset;
+          const turn = motion === 'spin' ? getTurn(column, y) : undefined;
 
           return (
             <circle
               className='dot-icon__dot'
               key={`${x}-${y}`}
-              cx={centerOffset + cellSize * x}
+              cx={centerOffset + cellSize * column}
               cy={centerOffset + cellSize * y}
               r={radius}
               fillOpacity={symbol === '#' ? 1 : Number(symbol) / 10}

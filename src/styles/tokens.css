@@ -6,8 +6,7 @@
   --space-inset: 4px;
   --space-panel: 32px;
   --width-column: 300px;
-  --radius-control: calc(var(--size-control) / 2);
-  --radius-panel: calc(var(--size-control) / 2 + var(--space-inset));
+  --radius-drop: calc(var(--size-control) / 2 + var(--space-inset));
 
   --color-page: #ffffff;
   --color-ink: #000000;

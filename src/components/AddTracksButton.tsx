@@ -28,6 +28,7 @@ export const AddTracksButton = ({ onFilesSelected }: AddTracksButtonProps) => {
       />
       <IconButton
         className='add-tracks-button'
+        size='small'
         label='Add tracks from file'
         onClick={() => {
           inputRef.current?.click();

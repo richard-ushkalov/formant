@@ -10,7 +10,7 @@
   --transform-bounce-in: cubic-bezier(0.32, 0.66, 0.38, 1.27);
   --transform-bounce-out: cubic-bezier(0.75, 0, 0.75, 1);
   --status-cut: var(--status-closed);
-  --status-closed: calc(50% - var(--radius-control));
+  --status-closed: calc((100% - var(--size-control)) / 2);
   --status-inset: calc(2 * var(--space-gap));
 
   position: absolute;
@@ -32,9 +32,9 @@
   text-align: center;
   text-transform: uppercase;
 
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-drop);
 
-  clip-path: inset(0 var(--status-cut) round var(--radius-control));
+  clip-path: inset(0 var(--status-cut) round var(--radius-drop));
 
   transform: translateY(calc(-100% - var(--space-gap)));
 

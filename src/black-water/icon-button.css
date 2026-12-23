@@ -1,4 +1,6 @@
 .icon-button {
+  --icon-button-size: var(--size-control);
+
   isolation: isolate;
 
   display: inline-grid;
@@ -14,18 +16,22 @@
     'ELGR' var(--handjet-grid);
   color: var(--color-inside-ink);
 
-  border-radius: 50%;
+  border-radius: var(--radius-drop);
 
   -webkit-user-select: none;
   user-select: none;
+}
+
+.icon-button--small {
+  --icon-button-size: var(--size-drop-small);
 }
 
 .icon-button__drop,
 .icon-button__icon {
   grid-area: 1 / 1;
 
-  width: var(--size-drop-small);
-  height: var(--size-drop-small);
+  width: var(--icon-button-size);
+  height: var(--icon-button-size);
 }
 
 .icon-button__icon {

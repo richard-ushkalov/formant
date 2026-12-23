@@ -31,6 +31,7 @@ export const TrackItem = ({ track, onTrackSelect }: TrackItemProps) => {
         </div>
         <IconButton
           className='track-item__more'
+          size='small'
           label={`More options for ${track.trackName}`}
         >
           <DotIcon rows={more} />

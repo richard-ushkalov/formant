@@ -19,9 +19,9 @@
   color: var(--color-inside-ink);
   text-transform: uppercase;
 
-  border-radius: var(--radius-panel);
+  border-radius: var(--radius-drop);
 
-  clip-path: inset(0 round var(--radius-panel));
+  clip-path: inset(0 round var(--radius-drop));
 
   transition:
     width var(--duration-drop) var(--ease-drop),
