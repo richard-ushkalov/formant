@@ -35,7 +35,7 @@ export const App = () => {
         <TrackList tracks={tracks} onTrackSelect={selectTrack} />
       )}
 
-      <audio className='layout__audio' controls {...audioProps} />
+      <audio {...audioProps} />
       {displayedTrack && (
         <PlayerBar
           track={displayedTrack}
