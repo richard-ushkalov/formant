@@ -1,4 +1,6 @@
 export { EdgeBar } from './EdgeBar.tsx';
+export { Marquee } from './Marquee.tsx';
+export { RollingText } from './RollingText.tsx';
 export { ProgressiveBlur } from './ProgressiveBlur.tsx';
 export { IconButton } from './IconButton.tsx';
 export { Drop } from './Drop.tsx';
