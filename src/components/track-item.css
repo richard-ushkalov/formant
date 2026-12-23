@@ -45,6 +45,12 @@
   background-color: var(--color-muted);
 }
 
+.track-item__play {
+  position: absolute;
+  inset: var(--space-gap) 0 0;
+  z-index: 1;
+}
+
 .track-item__info {
   display: flex;
   justify-content: space-between;
@@ -55,7 +61,8 @@
   padding-inline: var(--space-gap);
 }
 
-.track-item__title {
+.track-item__title,
+.track-item__artist {
   min-width: 0;
   white-space: nowrap;
 
@@ -67,7 +74,7 @@
 }
 
 .track-item__artist {
-  text-transform: uppercase;
+  max-width: 50%;
 }
 
 .track-item__artwork {
@@ -84,6 +91,10 @@
 
   width: 100%;
   height: var(--cover-height);
+}
+
+.track-item__cover:empty {
+  background-color: var(--color-muted);
 }
 
 .track-item__cover::after {
@@ -113,20 +124,19 @@
   position: absolute;
   top: 0;
   right: 0;
+  z-index: 2;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) and (timeline-scope: --last-artwork) {
+  @supports (animation-timeline: view()) and (animation-range: entry 0% exit 0%) {
     .track-item {
       --slot-height: calc(var(--cover-height) * 0.64);
       /* Both edges can move inward. Leave room for the More button. */
       --travel: min(9svh, (var(--slot-height) - var(--size-hit)) / 2);
       --top-shift: calc(sin(var(--track-start)) * var(--travel));
       --bottom-shift: calc(sin(var(--track-end)) * var(--travel));
-    }
 
-    /* Each edge follows the same curve as it crosses the viewport. */
-    .track-item--with-cover {
+      /* Each edge follows the same curve as it crosses the viewport. */
       view-timeline: --row;
       view-timeline-inset: -25%;
 
@@ -139,25 +149,17 @@
         entry 100% exit 100%;
     }
 
-    .track-item:nth-last-child(1 of .track-item--with-cover) {
-      view-timeline-name: --row, --last-artwork;
+    .track-item__play {
+      inset-block: calc(var(--space-gap) + var(--top-shift))
+        calc(-1 * var(--bottom-shift));
     }
 
-    /* Rows without artwork follow the last cover as a single block. */
-    .track-item:not(.track-item--with-cover) {
-      translate: 0 var(--bottom-shift);
-
-      animation: track-end linear both;
-      animation-timeline: --last-artwork;
-      animation-range: entry 100% exit 100%;
-    }
-
-    .track-item--with-cover .track-item__info,
+    .track-item__info,
     .track-item__more {
       translate: 0 var(--top-shift);
     }
 
-    .track-item--with-cover::before {
+    .track-item::before {
       translate: 0 var(--bottom-shift);
     }
 
