@@ -12,25 +12,43 @@
 
 .track-item {
   --cover-height: clamp(180px, 342px - 10vw, 300px);
+  --slot-height: var(--cover-height);
+  --top-shift: 0px;
+  --bottom-shift: 0px;
 
   position: relative;
 
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-gap);
-
   width: 100%;
-
-  padding-block-start: var(--space-gap);
+  height: calc(var(--slot-height) + 1lh + 3 * var(--space-gap));
 
   font-family: var(--font-text);
   font-size: var(--text-label);
   color: var(--color-muted);
   text-transform: uppercase;
+
+  transition:
+    height var(--duration-drop) ease-in-out,
+    visibility var(--duration-drop);
 }
 
-.track-item::before {
+.track-item[inert] {
+  height: 0;
+
+  visibility: hidden;
+}
+
+.track-item__content {
+  position: absolute;
+  inset: var(--top-shift) 0 calc(-1 * var(--bottom-shift));
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  overflow: clip;
+}
+
+.track-item__content::before {
   content: '';
 
   position: absolute;
@@ -49,14 +67,19 @@
   z-index: 1;
 }
 
+.track-item__select:focus-visible {
+  outline-offset: -2px;
+}
+
 .track-item__info {
   display: flex;
+  flex: none;
   justify-content: space-between;
   gap: var(--space-gap);
 
   width: 100%;
 
-  padding-inline: var(--space-gap);
+  padding: var(--space-gap);
 }
 
 .track-item__title,
@@ -78,17 +101,20 @@
 .track-item__artwork {
   position: relative;
 
-  width: 70%;
+  flex: 1;
 
-  padding-bottom: var(--space-gap);
+  width: 70%;
+  min-height: 0;
+
+  margin-bottom: var(--space-gap);
+
+  overflow-y: clip;
 }
 
 .track-item__cover {
-  position: relative;
+  position: absolute;
+  inset: 0;
   isolation: isolate;
-
-  width: 100%;
-  height: var(--cover-height);
 }
 
 .track-item__cover:empty {
@@ -145,30 +171,7 @@
         entry 100% exit 100%;
     }
 
-    .track-item__select {
-      inset-block: calc(var(--space-gap) + var(--top-shift))
-        calc(-1 * var(--bottom-shift));
-    }
-
-    .track-item__info,
-    .track-item__more {
-      translate: 0 var(--top-shift);
-    }
-
-    .track-item::before {
-      translate: 0 var(--bottom-shift);
-    }
-
-    .track-item__artwork {
-      height: calc(var(--slot-height) + var(--space-gap));
-    }
-
     .track-item__cover {
-      position: absolute;
-      inset: var(--top-shift) 0 calc(var(--space-gap) - var(--bottom-shift));
-
-      height: auto;
-
       transform-origin: top;
 
       animation: track-item-drum linear both;

@@ -17,13 +17,12 @@ export const TrackList = ({
   return (
     <ul className='track-list'>
       {tracks.map(track => (
-        <li
-          className='track-list__row'
+        <TrackItem
           key={track.trackId}
-          inert={track.trackId === activeCardId}
-        >
-          <TrackItem track={track} onTrackSelect={onTrackSelect} />
-        </li>
+          track={track}
+          isActive={track.trackId === activeCardId}
+          onTrackSelect={onTrackSelect}
+        />
       ))}
     </ul>
   );

@@ -1,10 +1,6 @@
 .track-list {
   isolation: isolate;
 
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-
   width: 100%;
 
   padding-block: calc(50svh - var(--space-gap)) 50svh;
@@ -12,30 +8,4 @@
   overflow-anchor: none;
 
   list-style-type: none;
-}
-
-.track-list__row {
-  display: grid;
-  align-items: start;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: minmax(0, 1fr);
-
-  width: 100%;
-
-  transform-origin: top;
-
-  transition:
-    grid-template-rows var(--duration-drop) var(--ease-drop),
-    scale var(--duration-drop) var(--ease-drop),
-    opacity var(--duration-drop) var(--ease-drop),
-    visibility var(--duration-drop);
-}
-
-.track-list__row[inert] {
-  grid-template-rows: minmax(0, 0fr);
-
-  opacity: 0;
-  visibility: hidden;
-
-  scale: 1 0;
 }
