@@ -5,7 +5,7 @@ import { TrackItem } from './TrackItem.tsx';
 
 type TrackListProps = {
   tracks: Track[];
-  onTrackSelect: (trackId: string) => void;
+  onTrackSelect: (track: Track) => void;
 };
 
 export const TrackList = ({ tracks, onTrackSelect }: TrackListProps) => {

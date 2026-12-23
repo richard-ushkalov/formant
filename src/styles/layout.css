@@ -6,3 +6,22 @@
 
   min-height: 100dvh;
 }
+
+.layout__empty {
+  max-width: var(--width-column);
+
+  margin: auto;
+  padding: var(--space-gap);
+
+  color: var(--color-muted);
+  text-align: center;
+}
+
+.layout__audio {
+  max-width: 100%;
+
+  margin-bottom: calc(
+    var(--size-control) + max(var(--space-panel), env(safe-area-inset-bottom)) +
+      var(--space-gap)
+  );
+}

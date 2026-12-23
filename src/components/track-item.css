@@ -22,7 +22,6 @@
 
   width: 100%;
 
-  /* Adjacent rows share an edge, including the space above the label. */
   padding-block-start: var(--space-gap);
 
   font-family: var(--font-text);
@@ -45,7 +44,7 @@
   background-color: var(--color-muted);
 }
 
-.track-item__play {
+.track-item__select {
   position: absolute;
   inset: var(--space-gap) 0 0;
   z-index: 1;
@@ -131,12 +130,10 @@
   @supports (animation-timeline: view()) and (animation-range: entry 0% exit 0%) {
     .track-item {
       --slot-height: calc(var(--cover-height) * 0.64);
-      /* Both edges can move inward. Leave room for the More button. */
       --travel: min(9svh, (var(--slot-height) - var(--size-hit)) / 2);
       --top-shift: calc(sin(var(--track-start)) * var(--travel));
       --bottom-shift: calc(sin(var(--track-end)) * var(--travel));
 
-      /* Each edge follows the same curve as it crosses the viewport. */
       view-timeline: --row;
       view-timeline-inset: -25%;
 
@@ -149,7 +146,7 @@
         entry 100% exit 100%;
     }
 
-    .track-item__play {
+    .track-item__select {
       inset-block: calc(var(--space-gap) + var(--top-shift))
         calc(-1 * var(--bottom-shift));
     }
@@ -163,7 +160,6 @@
       translate: 0 var(--bottom-shift);
     }
 
-    /* Only the inner crop changes size. The row stays fixed in the flow. */
     .track-item__artwork {
       height: calc(var(--slot-height) + var(--space-gap));
     }
@@ -183,7 +179,6 @@
   }
 }
 
-/* Extend the wave by a quarter turn beyond each edge to ease it offscreen. */
 @keyframes track-start {
   from {
     --track-start: -0.25turn;

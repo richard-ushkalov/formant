@@ -7,20 +7,18 @@ import { TrackImage } from './TrackImage.tsx';
 
 type TrackItemProps = {
   track: Track;
-  onTrackSelect: (trackId: string) => void;
+  onTrackSelect: (track: Track) => void;
 };
 
 export const TrackItem = ({ track, onTrackSelect }: TrackItemProps) => {
   return (
     <li className='track-item'>
-      {'file' in track && (
-        <button
-          type='button'
-          className='track-item__play'
-          aria-label={`Play or pause ${track.trackName} by ${track.artistName}`}
-          onClick={() => onTrackSelect(track.trackId)}
-        />
-      )}
+      <button
+        type='button'
+        className='track-item__select'
+        aria-label={`Play or pause ${track.trackName} by ${track.artistName}`}
+        onClick={() => onTrackSelect(track)}
+      />
       <div className='track-item__info'>
         <p className='track-item__title'>{track.trackName}</p>
         <p className='track-item__artist'>{track.artistName}</p>

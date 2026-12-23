@@ -15,7 +15,6 @@ export const useLocalTracks = () => {
   }, []);
 
   const loadMetadata = async (tracks: LocalTrack[], signal: AbortSignal) => {
-    // Read one file at a time so a large selection doesn't decode all covers at once.
     for (const track of tracks) {
       if (signal.aborted) return;
 
@@ -29,7 +28,7 @@ export const useLocalTracks = () => {
           ),
         );
       } catch {
-        // A missing or unreadable tag must not prevent playback or skip the next file.
+        continue;
       }
     }
   };
@@ -39,7 +38,6 @@ export const useLocalTracks = () => {
     setLocalTracks(previous => [...previous, ...added]);
 
     if (reader.current) void loadMetadata(added, reader.current.signal);
-    return added[0];
   };
 
   return { localTracks, addFiles };

@@ -14,7 +14,6 @@ export const readTrackMetadata = async (
   const { parseBlob, selectCover } = await import('music-metadata');
   const { common } = await parseBlob(track.file, {
     signal,
-    // Keep slashes in artist names such as AC/DC.
     id3v23Separator: '',
   });
   const cover = selectCover(common.picture);
