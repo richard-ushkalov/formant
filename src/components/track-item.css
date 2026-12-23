@@ -1,4 +1,18 @@
+@property --track-start {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@property --track-end {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
 .track-item {
+  --cover-height: 300px;
+
   position: relative;
 
   display: flex;
@@ -7,6 +21,9 @@
   gap: var(--space-gap);
 
   width: 100%;
+
+  /* Adjacent rows share an edge, including the space above the label. */
+  padding-block-start: var(--space-gap);
 
   font-family: var(--font-text);
   font-size: var(--text-label);
@@ -66,7 +83,7 @@
   isolation: isolate;
 
   width: 100%;
-  height: 300px;
+  height: var(--cover-height);
 }
 
 .track-item__cover::after {
@@ -92,45 +109,109 @@
   object-position: inherit;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .track-item__cover {
-      animation: track-item-drum linear both;
-      animation-timeline: view();
-    }
-  }
-}
-
-@keyframes track-item-drum {
-  0% {
-    height: 50px;
-
-    object-position: top;
-
-    transform-origin: top;
-    transform: perspective(800px) rotateX(-35deg);
-  }
-
-  50% {
-    height: 300px;
-
-    object-position: center;
-
-    transform: none;
-  }
-
-  100% {
-    height: 50px;
-
-    object-position: bottom;
-
-    transform-origin: top;
-    transform: perspective(800px) rotateX(35deg);
-  }
-}
-
 .track-item__more {
   position: absolute;
   top: 0;
   right: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (timeline-scope: --last-artwork) {
+    .track-item {
+      --slot-height: calc(var(--cover-height) * 0.64);
+      /* Both edges can move inward. Leave room for the More button. */
+      --travel: min(9svh, (var(--slot-height) - var(--size-hit)) / 2);
+      --top-shift: calc(sin(var(--track-start)) * var(--travel));
+      --bottom-shift: calc(sin(var(--track-end)) * var(--travel));
+    }
+
+    /* Each edge follows the same curve as it crosses the viewport. */
+    .track-item--with-cover {
+      view-timeline: --row;
+      view-timeline-inset: -25%;
+
+      animation:
+        track-start linear both,
+        track-end linear both;
+      animation-timeline: --row;
+      animation-range:
+        entry 0% exit 0%,
+        entry 100% exit 100%;
+    }
+
+    .track-item:nth-last-child(1 of .track-item--with-cover) {
+      view-timeline-name: --row, --last-artwork;
+    }
+
+    /* Rows without artwork follow the last cover as a single block. */
+    .track-item:not(.track-item--with-cover) {
+      translate: 0 var(--bottom-shift);
+
+      animation: track-end linear both;
+      animation-timeline: --last-artwork;
+      animation-range: entry 100% exit 100%;
+    }
+
+    .track-item--with-cover .track-item__info,
+    .track-item__more {
+      translate: 0 var(--top-shift);
+    }
+
+    .track-item--with-cover::before {
+      translate: 0 var(--bottom-shift);
+    }
+
+    /* Only the inner crop changes size. The row stays fixed in the flow. */
+    .track-item__artwork {
+      height: calc(var(--slot-height) + var(--space-gap));
+    }
+
+    .track-item__cover {
+      position: absolute;
+      inset: var(--top-shift) 0 calc(var(--space-gap) - var(--bottom-shift));
+
+      height: auto;
+
+      transform-origin: top;
+
+      animation: track-item-drum linear both;
+      animation-timeline: --row;
+      animation-range: entry 50% exit 50%;
+    }
+  }
+}
+
+/* Extend the wave by a quarter turn beyond each edge to ease it offscreen. */
+@keyframes track-start {
+  from {
+    --track-start: -0.25turn;
+  }
+
+  to {
+    --track-start: 1.25turn;
+  }
+}
+
+@keyframes track-end {
+  from {
+    --track-end: -0.25turn;
+  }
+
+  to {
+    --track-end: 1.25turn;
+  }
+}
+
+@keyframes track-item-drum {
+  from {
+    object-position: top;
+
+    transform: perspective(1600px) rotateX(-52.5deg);
+  }
+
+  to {
+    object-position: bottom;
+
+    transform: perspective(1600px) rotateX(52.5deg);
+  }
 }

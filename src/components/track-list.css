@@ -2,11 +2,12 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-gap);
 
   width: min(100%, 420px);
 
-  padding: 50svh 0;
+  padding-block: calc(50svh - var(--space-gap)) 50svh;
+
+  timeline-scope: --last-artwork;
 
   overflow-anchor: none;
 }

@@ -28,7 +28,7 @@ export const TrackItem = ({ track, onTrackSelect }: TrackItemProps) => {
     track.artworkUrl100.replace('100x100bb', `${size}x${size}bb`);
 
   return (
-    <li className='track-item'>
+    <li className='track-item track-item--with-cover'>
       <div className='track-item__info'>
         <p className='track-item__title'>{track.trackName}</p>
         <p className='track-item__artist'>{track.artistName}</p>
