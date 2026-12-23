@@ -44,7 +44,13 @@
 
   overflow: hidden;
 
+  text-transform: uppercase;
+
   text-overflow: ellipsis;
+}
+
+.track-item__artist {
+  text-transform: uppercase;
 }
 
 .track-item__artwork {

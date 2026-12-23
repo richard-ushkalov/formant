@@ -5,13 +5,18 @@ import { TrackItem } from './TrackItem.tsx';
 
 type TrackListProps = {
   tracks: Track[];
+  onTrackSelect: (trackId: string) => void;
 };
 
-export const TrackList = ({ tracks }: TrackListProps) => {
+export const TrackList = ({ tracks, onTrackSelect }: TrackListProps) => {
   return (
     <ul className='track-list'>
       {tracks.map(track => (
-        <TrackItem key={track.trackId} track={track} />
+        <TrackItem
+          key={track.trackId}
+          track={track}
+          onTrackSelect={onTrackSelect}
+        />
       ))}
     </ul>
   );

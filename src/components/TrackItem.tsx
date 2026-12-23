@@ -5,16 +5,21 @@ import { DotIcon, IconButton, more } from '../black-water/index.ts';
 
 type TrackItemProps = {
   track: Track;
+  onTrackSelect: (trackId: string) => void;
 };
 
-export const TrackItem = ({ track }: TrackItemProps) => {
+export const TrackItem = ({ track, onTrackSelect }: TrackItemProps) => {
   if ('file' in track) {
     return (
       <li className='track-item'>
-        <div className='track-item__info'>
-          <p className='track-item__title'>{track.file.name}</p>
-          <p className='track-item__artist'>unknown</p>
-        </div>
+        <button
+          type='button'
+          className='track-item__info'
+          onClick={() => onTrackSelect(track.trackId)}
+        >
+          <span className='track-item__title'>{track.file.name}</span>
+          <span className='track-item__artist'>unknown</span>
+        </button>
       </li>
     );
   }
