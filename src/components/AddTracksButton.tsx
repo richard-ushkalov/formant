@@ -7,6 +7,18 @@ type AddTracksButtonProps = {
   onFilesSelected: (files: File[]) => void;
 };
 
+const audioTypes = [
+  '.mp3,audio/mpeg',
+  '.m4a,.m4b,audio/mp4,audio/x-m4a',
+  '.aac,audio/aac',
+  '.wav,.wave,audio/wav,audio/x-wav',
+  '.flac,audio/flac',
+  '.aif,.aiff,.aifc,audio/aiff',
+  '.caf,audio/x-caf',
+  '.ogg,.oga,.opus,audio/ogg,audio/opus',
+  '.weba,audio/webm',
+].join(',');
+
 export const AddTracksButton = ({ onFilesSelected }: AddTracksButtonProps) => {
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -14,7 +26,7 @@ export const AddTracksButton = ({ onFilesSelected }: AddTracksButtonProps) => {
     <>
       <input
         type='file'
-        accept='audio/*'
+        accept={audioTypes}
         multiple
         hidden
         ref={inputRef}
