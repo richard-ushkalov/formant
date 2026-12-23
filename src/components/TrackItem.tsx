@@ -12,7 +12,7 @@ type TrackItemProps = {
 
 export const TrackItem = ({ track, onTrackSelect }: TrackItemProps) => {
   return (
-    <li className='track-item'>
+    <div className='track-item'>
       <button
         type='button'
         className='track-item__select'
@@ -35,6 +35,6 @@ export const TrackItem = ({ track, onTrackSelect }: TrackItemProps) => {
           <DotIcon rows={more} />
         </IconButton>
       </div>
-    </li>
+    </div>
   );
 };
