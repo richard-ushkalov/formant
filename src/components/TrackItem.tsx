@@ -26,6 +26,9 @@ export const TrackItem = ({ track, onTrackSelect }: TrackItemProps) => {
 
   const coverUrl = (size: number) =>
     track.artworkUrl100.replace('100x100bb', `${size}x${size}bb`);
+  const coverSrcSet = [600, 900, 1200, 1800]
+    .map(size => `${coverUrl(size)} ${size}w`)
+    .join(', ');
 
   return (
     <li className='track-item track-item--with-cover'>
@@ -38,7 +41,8 @@ export const TrackItem = ({ track, onTrackSelect }: TrackItemProps) => {
           <img
             className='track-item__image'
             src={coverUrl(600)}
-            srcSet={`${coverUrl(600)} 2x, ${coverUrl(900)} 3x`}
+            srcSet={coverSrcSet}
+            sizes='70vw'
             alt=''
           />
         </div>

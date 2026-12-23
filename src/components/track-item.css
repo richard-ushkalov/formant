@@ -11,7 +11,7 @@
 }
 
 .track-item {
-  --cover-height: 300px;
+  --cover-height: clamp(180px, 342px - 10vw, 300px);
 
   position: relative;
 
